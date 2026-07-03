@@ -1,0 +1,141 @@
+
+# Project Overview
+
+The raw retail orders dataset was cleaned and validated to create an analysis-ready version for business reporting. Data quality issues were identified, corrected where appropriate, and documented to ensure consistency and accuracy before analysis.
+
+---
+
+# Issues Found
+
+The following data quality issues were identified during the cleaning process:
+
+- Leading and trailing spaces in text fields.
+- Inconsistent capitalization in categorical columns.
+- Missing values in the **Region** column.
+- Missing values in the **Ship Mode** column.
+- Missing values in the **Discount** column.
+- Date formatting inconsistencies.
+- Invalid shipping records where the Ship Date occurred before the Order Date.
+- Duplicate Order IDs containing conflicting information.
+- One exact duplicate row.
+- Inconsistent order and payment status values.
+
+---
+
+# Cleaning Actions Performed
+
+The following cleaning activities were completed:
+
+### Text Cleaning
+
+- Removed leading and trailing spaces using Excel functions.
+- Standardized text capitalization using Proper Case.
+- Corrected inconsistent category names where required.
+- Standardized values for:
+  - Customer Name
+  - Segment
+  - Region
+  - State
+  - City
+  - Category
+  - Sub Category
+  - Ship Mode
+  - Payment Status
+  - Order Status
+
+---
+
+### Missing Values
+
+- Missing **Region** values were replaced with **"Unknown"**.
+- Missing **Ship Mode** values were replaced with **"Unknown"**.
+- Missing **Discount** values were replaced with **0** where appropriate.
+
+---
+
+### Date Validation
+
+- Standardized Order Date and Ship Date into a consistent Excel date format.
+- Created the **Shipping Delay Days** column.
+- Checked for:
+  - Missing dates
+  - Invalid dates
+  - Ship Date earlier than Order Date
+
+Invalid shipping records were flagged for review.
+
+---
+
+### Duplicate Handling
+
+Two types of duplicates were evaluated:
+
+- Exact duplicate rows
+- Duplicate Order IDs with conflicting information
+
+Results:
+
+- Exact duplicate rows found: **1**
+- Exact duplicate rows removed: **1**
+- Duplicate Order IDs identified: **31**
+- Conflicting duplicate records were **retained and flagged for manual review**.
+
+---
+
+# Business Rules Applied
+
+The following business rules were implemented:
+
+- Missing Region values were replaced with **Unknown**.
+- Missing Ship Mode values were replaced with **Unknown**.
+- Missing Discount values were replaced with **0**.
+- Negative Discount values were flagged as invalid.
+- Discounts exceeding the acceptable range were flagged for review.
+- Orders with Ship Date earlier than Order Date were flagged as invalid shipping records.
+- Cancelled Orders were excluded from completed sales summaries.
+- Failed Payments were excluded from completed sales summaries.
+- Refunded Orders were retained and summarized separately.
+
+---
+
+# Assumptions Made
+
+- Blank Discount values represented no discount and were replaced with **0**.
+- Missing Region and Ship Mode values were categorized as **Unknown** rather than deleted.
+- Conflicting duplicate Order IDs may represent valid business transactions and therefore were retained for manual review.
+- Only exact duplicate rows were removed from the cleaned dataset.
+
+---
+
+# Records Removed
+
+- Exact duplicate rows removed: **1**
+
+---
+
+# Records Flagged
+
+The following records were flagged for further review:
+
+- Duplicate Order IDs with conflicting information.
+- Invalid discount values.
+- Invalid shipping records.
+- Records failing business rule validation.
+
+These records were retained for transparency and future investigation.
+
+---
+
+# Limitations
+
+- The cleaning process was limited to the information available in the dataset.
+- Business assumptions were applied where values were missing.
+- Conflicting duplicate Order IDs could not be automatically resolved without additional business context.
+- External business systems were not available to verify disputed records.
+- The cleaned dataset improves data quality but does not guarantee complete business accuracy.
+
+---
+
+# Conclusion
+
+The dataset has been successfully cleaned, standardized, and validated according to the specified business rules. The cleaned data is suitable for further analysis, pivot reporting, and business decision-making while maintaining transparency through documented assumptions and flagged records.
